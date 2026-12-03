@@ -94,9 +94,9 @@
 
       // One box for every cell: the body of the type, wide enough for the widest sort.
       const top = font.ascender + 40, bottom = font.descender - 40, H = top - bottom, W = 1000;
-      // A glyph is centred on its body, or on its ink where that runs past the body (the tail of Q, a combining mark).
+      // A glyph is centered on its body, or on its ink where that runs past the body (the tail of Q, a combining mark).
       const reach = (g) => [Math.min(g.w ? 0 : g.b[0], g.b[0]), Math.max(g.w, g.b[2])];
-      const centre = (g, far) => (far ? (reach(g)[0] + reach(g)[1]) / 2 : g.w ? g.w / 2 : (g.b[0] + g.b[2]) / 2);
+      const center = (g, far) => (far ? (reach(g)[0] + reach(g)[1]) / 2 : g.w ? g.w / 2 : (g.b[0] + g.b[2]) / 2);
       const label = (g) => {
         if (!g.u.length) return g.n;
         const ch = String.fromCodePoint(g.u[0]);
@@ -111,7 +111,7 @@
         for (const g of font.list.filter((g) => g.s === sec.id)) {
           const span = Math.max(W, g.b[2] - g.b[0] + 80);
           const b = el("button", { type: "button", class: "g", "aria-pressed": "false", "aria-label": `${label(g)} (${g.n})`, title: g.n });
-          const svg = el("svg", { viewBox: `${centre(g) - span / 2} ${-top} ${span} ${H}`, "aria-hidden": "true" }, SVG);
+          const svg = el("svg", { viewBox: `${center(g) - span / 2} ${-top} ${span} ${H}`, "aria-hidden": "true" }, SVG);
           svg.append(el("path", { d: g.d, transform: "scale(1,-1)" }, SVG));
           b.append(svg, el("span", { class: "k " + g.k }));
           b.addEventListener("click", () => show(g, b, true));
@@ -129,7 +129,7 @@
         if (current) current.setAttribute("aria-pressed", "false");
         current = button;
         button.setAttribute("aria-pressed", "true");
-        const span = Math.max(1150, reach(g)[1] - reach(g)[0] + 240), x0 = centre(g, true) - span / 2;
+        const span = Math.max(1150, reach(g)[1] - reach(g)[0] + 240), x0 = center(g, true) - span / 2;
         dsvg.setAttribute("viewBox", `${x0} ${-top - 30} ${span} ${H + 60}`);
         dsvg.setAttribute("aria-label", `The glyph ${g.n}`);
         dsvg.textContent = "";

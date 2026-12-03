@@ -125,7 +125,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btn {
   display: inline-flex; align-items: baseline; gap: .7rem;
   background: var(--ink); color: var(--paper);
-  padding: .88rem 1.5rem .32rem; border-radius: 999px;   /* the word has no descenders: its ink, baseline to ascender, is what is centred */
+  padding: .88rem 1.5rem .32rem; border-radius: 999px;   /* the word has no descenders: its ink, baseline to ascender, is what is centered */
   text-decoration: none; transition: background .15s;
 }
 .btn:hover { background: var(--red); color: var(--paper); }
