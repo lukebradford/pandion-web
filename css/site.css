@@ -161,6 +161,7 @@ main > section { padding-block: clamp(3.5rem, 9vw, 7.5rem) 0; }
 .verse .vh span { margin-left: 1.6em; }
 .verse .l { display: block; padding-left: 1.5em; white-space: nowrap; }
 .verse .l.f { padding-left: 0; }
+.verse .l.qu { font-feature-settings: "ss01", "ss10"; }
 .leafnote { display: grid; gap: .9rem; color: var(--soft); padding-top: .4rem; max-width: 30em; position: sticky; top: 5.5rem; }
 @media (max-width: 60rem) { .leafrow { grid-template-columns: 1fr; } .leafnote { position: static; } }
 
