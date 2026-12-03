@@ -73,6 +73,7 @@ body {
 }
 .pt.plain { font-feature-settings: "liga" 0, "calt" 0, "clig" 0; }
 .pt.points { font-feature-settings: "ss01"; }
+.pt.swash { font-feature-settings: "ss08"; }
 
 p, h1, h2, h3, ul, dl, figure, blockquote, pre { margin: 0; }
 a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness: 1px; text-underline-offset: .18em; }
