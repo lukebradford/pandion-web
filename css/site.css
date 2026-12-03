@@ -113,7 +113,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* -------------------------------------------------------------------- hero */
 .hero { padding-top: clamp(2.5rem, 8vw, 6rem); padding-bottom: clamp(2rem, 5vw, 4rem); }
-.over { font-size: clamp(1rem, 1.6vw, 1.35rem); letter-spacing: .28em; color: var(--red); margin-left: .35em; }
+.over { font-size: clamp(1.5rem, 3.2vw, 2.7rem); letter-spacing: .28em; color: var(--red); margin-left: .35em; }
 .hero h1 {
   font-size: clamp(5.5rem, 29vw, 25rem);
   line-height: .86;
