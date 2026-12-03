@@ -1,0 +1,24 @@
+# Pandion Petrarca
+
+The website that distributes Pandion Petrarca, a digital restoration of the italic cut by
+Francesco Griffo for Gershom Soncino and first used in the Petrarch printed at Fano in 1503.
+
+<https://lukebradford.github.io/pandion-web/>
+
+A static site: `index.html`, `css/`, `js/`, and the files it serves. No build step, no
+dependencies, no requests to other hosts.
+
+| | |
+|---|---|
+| `fonts/PandionPetrarca-Italic.{otf,ttf,woff2}` | the font, version 1.000 |
+| `download/PandionPetrarca-1.0.zip` | the three files, the licence and a short guide |
+| `data/glyphs.json` | every glyph (outline, width, origin) for the character table |
+| `fonts/site/` | EB Garamond, subset, for the page's small print |
+
+To look at it locally: `python3 -m http.server` in this folder, then <http://localhost:8000>.
+
+## Licence
+
+The font is under the SIL Open Font License 1.1 (`OFL.txt`). EB Garamond (`fonts/site/`)
+is under the same licence (`fonts/site/OFL-EBGaramond.txt`); the files here are the
+regular and italic at weight 400, subset to Latin with `pyftsubset`.
