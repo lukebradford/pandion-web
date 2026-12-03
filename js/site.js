@@ -12,7 +12,7 @@
 
   // ------------------------------------------------------------- type tester
   const PRESETS = {
-    english: "Francesco Griffo of Bologna cut this italic for Gershom Soncino, who first printed with it at Fano, in a pocket Petrarch finished on the seventh of July, mdiii. Type here to try it.",
+    english: "Francesco Griffo of Bologna cut this italic for Gershom Soncino, who first printed with it at Fano, in a pocket Petrarch finished on the seventh of July, MDIII. Type here to try it.",
     petrarch: "Come talhora al caldo tempo sole\nSimplicetta farfalla al lume auezza\nVolar ne gliocchi altrui per sua vaghezza;\nOnd’auen, ch’ella more, altri si dole:",
     latin: "Qui Graiis dedit Aldus, en Latinis dat nunc grammata scalpta dædalei Francisci manibus Bononiensis.",
     alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\nff ct ll st ss sp fa fe fi fo fu sa se si so su & æ œ ĳ ꝑ\n.,:;·!?¡¿‘’“”()-–—…",
