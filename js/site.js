@@ -147,7 +147,7 @@
         small.textContent = g.n;
         name.append(small);
         $("#d-uni").textContent = g.u.length ? g.u.map((u) => "U+" + u.toString(16).toUpperCase().padStart(4, "0")).join(", ") : "none: reached by a feature";
-        $("#d-w").textContent = g.w ? `${g.w} units of 1000` : "0 (a combining mark)";
+        $("#d-w").textContent = g.w ? `${g.w} units of 1,000` : "0 (a combining mark)";
         $("#d-kind").textContent = KIND[g.k];
         $("#d-note").textContent = g.t + ".";
         detail.hidden = false;
