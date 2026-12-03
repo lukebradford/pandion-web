@@ -172,7 +172,7 @@ main > section { padding-block: clamp(3.5rem, 9vw, 7.5rem) 0; }
 .fl:nth-child(n+6) p { max-width: 62em; line-height: 1.32; text-wrap: pretty; }
 
 .witness { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); margin-top: clamp(3rem, 7vw, 6rem); align-items: start; }
-.witness blockquote { font-size: clamp(1.3rem, 2.15vw, 1.8rem); line-height: 1.36; text-align: justify; hyphens: none; }
+.witness blockquote { font-size: clamp(1.3rem, 2.15vw, 1.8rem); line-height: 1.36; hyphens: none; }
 .gloss { display: grid; gap: .9rem; color: var(--soft); }
 .gloss .src { font-size: 1rem; color: var(--muted); }
 @media (max-width: 60rem) { .witness { grid-template-columns: 1fr; } }
