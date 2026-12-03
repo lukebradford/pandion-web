@@ -168,8 +168,8 @@ main > section { padding-block: clamp(3.5rem, 9vw, 7.5rem) 0; }
 .fl { display: grid; grid-template-columns: minmax(2.5rem, 7%) 1fr; column-gap: 1rem; align-items: baseline; border-bottom: 1px solid var(--rule); padding: .55rem 0 .7rem; }
 .fl .sz { font-size: .95rem; color: var(--muted); font-feature-settings: "lnum", "tnum"; }
 .fl p { font-size: min(calc(var(--s) * 1px), calc(var(--s) * .092vw + 9px)); line-height: 1.2; overflow: hidden; }
-.fl:nth-child(-n+4) p { white-space: nowrap; text-overflow: clip; -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent 98%); mask-image: linear-gradient(90deg, #000 86%, transparent 98%); }
-.fl:nth-child(n+5) p { max-width: 62em; line-height: 1.32; }
+.fl:nth-child(-n+5) p { white-space: nowrap; text-overflow: clip; -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent 98%); mask-image: linear-gradient(90deg, #000 86%, transparent 98%); }
+.fl:nth-child(n+6) p { max-width: 62em; line-height: 1.32; text-wrap: pretty; }
 
 .witness { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); margin-top: clamp(3rem, 7vw, 6rem); align-items: start; }
 .witness blockquote { font-size: clamp(1.3rem, 2.15vw, 1.8rem); line-height: 1.36; text-align: justify; hyphens: none; }
