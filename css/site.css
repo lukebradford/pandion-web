@@ -125,11 +125,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btn {
   display: inline-flex; align-items: baseline; gap: .7rem;
   background: var(--ink); color: var(--paper);
-  padding: .88rem 1.5rem .32rem; border-radius: 999px;   /* the word has no descenders: its ink, baseline to ascender, is what is centered */
+  padding: .8rem 1.5rem .8rem; border-radius: 999px;
   text-decoration: none; transition: background .15s;
 }
 .btn:hover { background: var(--red); color: var(--paper); }
-.btn .pt { font-size: 1.9rem; line-height: 1.1; }
+.btn .bw { font-size: 1.5rem; line-height: 1.1; letter-spacing: .01em; }
 .btn .ver { white-space: nowrap; font-variant-caps: all-small-caps; letter-spacing: .09em; font-size: 1rem; opacity: .8; }
 
 .band {
