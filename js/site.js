@@ -21,6 +21,9 @@
   if (stage) {
     const size = $("#t-size"), lead = $("#t-lead"), css = $("#t-css");
     stage.textContent = PRESETS.english;
+    // Once Petrarca is here, a character it lacks shows as a box, not in another typeface.
+    if (document.fonts && document.fonts.load)
+      document.fonts.load('italic 1em "Pandion Petrarca"').then((f) => { if (f.length) stage.classList.add("strict"); });
     const fit = () => {
       stage.style.fontSize = size.value + "px";
       stage.style.lineHeight = (lead.value / 100).toFixed(2);
