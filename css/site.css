@@ -81,8 +81,7 @@ body {
   font-kerning: normal;
 }
 .pt.plain { font-feature-settings: "liga" 0, "calt" 0, "clig" 0; }
-.pt.points { font-feature-settings: "ss01"; }
-.pt.swash { font-feature-settings: "ss08"; }
+.pt.swash { font-feature-settings: "ss09"; }
 
 p, h1, h2, h3, ul, dl, figure, blockquote, pre { margin: 0; }
 a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness: 1px; text-underline-offset: .18em; }
@@ -170,7 +169,7 @@ main > section { padding-block: clamp(3.5rem, 9vw, 7.5rem) 0; }
 .verse .vh span { margin-left: 1.6em; }
 .verse .l { display: block; padding-left: 1.5em; white-space: nowrap; }
 .verse .l.f { padding-left: 0; }
-.verse .l.qu { font-feature-settings: "ss01", "ss10"; }
+.verse .l.qu { font-feature-settings: "ss08"; }
 .leafnote { display: grid; gap: .9rem; color: var(--soft); padding-top: .4rem; max-width: 30em; position: sticky; top: 5.5rem; }
 @media (max-width: 60rem) { .leafrow { grid-template-columns: 1fr; } .leafnote { position: static; } }
 
@@ -318,6 +317,17 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 @media (max-width: 60rem) { .dl { grid-template-columns: minmax(0, 1fr); } .dlmain { position: static; } }
 
 /* ------------------------------------------------------------------ footer */
+/* ------------------------------------------------------------------ notes */
+sup.cite { font-size: .62em; line-height: 0; vertical-align: super; margin-left: .08em; font-feature-settings: "lnum"; }
+sup.cite a { text-decoration: none; color: var(--red); padding: 0 .08em; }
+#notes { margin-top: clamp(3rem, 8vw, 6rem); }
+#notes h2 { margin-bottom: .6rem; }
+.notes { margin: 0; padding: 0; list-style: none; counter-reset: note; max-width: 48rem; font-size: 1rem; color: var(--soft); }
+.notes li { counter-increment: note; display: grid; grid-template-columns: 2.2rem 1fr; padding: .55rem 0; border-top: 1px solid var(--rule); }
+.notes li::before { content: counter(note); color: var(--red); font-size: .9rem; padding-top: .08rem; }
+.notes li:target { background: color-mix(in srgb, var(--red) 12%, transparent); }
+.notes .back { text-decoration: none; color: var(--red); margin-right: .25em; }
+
 .foot { margin-top: clamp(4rem, 10vw, 8rem); border-top: 1px solid var(--rule); }
 .foot .wrap { padding-block: 2.5rem 3.5rem; display: grid; gap: .8rem; }
 .foot .wordmark { font-size: 2.6rem; }
