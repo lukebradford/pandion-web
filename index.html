@@ -39,7 +39,7 @@
   <h1 class="pt">Petrarca</h1>
   <p class="lede pt swash">An italic cut by Francesco Griffo and first printed in Fano, Italy in the year MDIII. Now released as a digital font for the first time.</p>
   <div class="cta">
-    <a class="btn" href="download/PandionPetrarca-1.4.zip" download><span class="bw">Download</span> <span class="ver">version 1.4</span></a>
+    <a class="btn" href="download/PandionPetrarca-1.5.zip" download><span class="bw">Download</span> <span class="ver">version 1.5</span></a>
     <p class="fine">Free under the SIL Open Font License<br>OTF, TTF and WOFF2 · <span data-size="zip">101 KB</span></p>
   </div>
 </section>
@@ -76,7 +76,7 @@
       </div>
     </figure>
     <aside class="leafnote">
-      <p>Shown here is Petrarch’s Sonnet 111, set exactly the way it was when Gershom Soncino first printed with Griffo’s original type in 1503.<sup class="cite"><a href="#note-i3r" id="ref-i3r-1">1</a></sup> It uses the book’s spelling, its abbreviations (e.g. <i>dãno</i> for <i>danno</i>), and middle dots instead of periods.</p>
+      <p>Shown here is Petrarch’s Sonnet 111, set exactly the way it was when Gershom Soncino first printed a pocket Petrarch with Griffo’s original type in 1503.<sup class="cite"><a href="#note-i3r" id="ref-i3r-1">1</a></sup> It uses the book’s spelling, its abbreviations (e.g. <i>dãno</i> for <i>danno</i>), and middle dots instead of periods.</p>
       <p>The long s and ligatures (fa, ff, <i>&amp;</i>c.) are set automatically when words are typed, because they were used by default in the original text. A stylistic set is used for the <i>qu</i> of <i>quant’elli</i>, a sort the book used for about one such word in five.</p>
       <p>The capitals are small upright romans, shorter than the ascenders of lowercase letters, as was standard in italics at the time.</p>
     </aside>
@@ -99,7 +99,7 @@
     <div class="gloss">
       <p class="label">The printer on his punchcutter</p>
       <p>“… a most noble cutter of Latin, Greek and Hebrew letters, called M. Francesco da Bologna, whose talent, I firmly believe, has no equal in this craft. For not only can he make the usual types perfectly: he has also devised a new form of letter, called cursive or chancery, of which neither Aldus the Roman, nor others who have slyly tried to dress themselves in another’s feathers, but this M. Francesco was the first inventor and designer; he who cut every form of letter the said Aldus has ever printed with, and the present form, with as much grace and charm as is easily seen in it.”</p>
-      <p class="src">Gershom Soncino, dedication of the Petrarch to Cesare Borgia, Fano, 7 July 1503.<sup class="cite"><a href="#note-A6v" id="ref-A6v-2">2</a></sup> The strokes after <i>latine</i>, <i>græce</i> and <i>hebraice</i> are virgules, a lighter pause than the comma, the middle dots are full stops, and <i>q̃le</i> is <i>quale</i>.</p>
+      <p class="src">Gershom Soncino, dedication of the Petrarch to Cesare Borgia, Fano, 7 July 1503.<sup class="cite"><a href="#note-A6v" id="ref-A6v-2">2</a></sup> The strokes after <i>latine</i>, <i>græce</i> and <i>hebraice</i> are virgules, a lighter pause than the comma, the middle dots are used as periods, and <i>q̃le</i> is <i>quale</i>.</p>
     </div>
   </div>
 </section>
@@ -119,7 +119,6 @@
         <button type="button" data-preset="petrarch" aria-pressed="false">Petrarch</button>
         <button type="button" data-preset="latin" aria-pressed="false">Latin</button>
         <button type="button" data-preset="alphabet" aria-pressed="false">Alphabet</button>
-        <button type="button" data-preset="sphinx" aria-pressed="false">Sphinx</button>
       </div>
       <label class="range">Size <input id="t-size" type="range" min="14" max="220" value="54" aria-label="Size in pixels"><output id="t-size-o">54</output></label>
       <label class="range">Leading <input id="t-lead" type="range" min="90" max="200" value="125" aria-label="Line height"><output id="t-lead-o">1.25</output></label>
@@ -146,6 +145,8 @@
   </div>
 </section>
 
+<div class="band band-pt pt" aria-hidden="true"><span>a</span><span>sphinx</span><span>of</span><span>black</span><span>quartz</span></div>
+
 <!-- iii ---------------------------------------------------------------- -->
 <section id="typing" class="wrap">
   <header class="sh">
@@ -156,9 +157,9 @@
 
   <div class="rows" lang="it">
     <div class="row">
-      <p class="typed pt plain">sospiri, rose, s’io</p>
-      <p class="set pt">sospiri, rose, s’io</p>
-      <p class="why" lang="en"><b>Long s.</b> Before a letter the s is long; the round s appears at the end of a word and before an apostrophe. The pages counted have 5,037 long to 188 round.</p>
+      <p class="typed pt plain">sospiri, rose, sguardo, s’io</p>
+      <p class="set pt">sospiri, rose, sguardo, s’io</p>
+      <p class="why" lang="en"><b>Long s.</b> Before a letter the s is long; the round s appears at the end of a word and before an apostrophe. The long s has two forms in the original type: one with a spur on the left of its stem, used before consonants, and one with a pointed tail, used before vowels.</p>
     </div>
     <div class="row">
       <p class="typed pt plain">affanno, stelle, facto, sposa, spesso</p>
@@ -185,23 +186,23 @@
   <h3 class="label h3">On request: stylistic sets</h3>
   <div class="sets" lang="it">
     <div class="setc"><p class="tag">ss01</p><p class="pair pt"><span>sospiri</span><span class="on" style="font-feature-settings:'ss01'">sospiri</span></p><p class="cap" lang="en">Round s throughout, no long s, as in modern text.</p></div>
-    <div class="setc"><p class="tag">ss02</p><p class="pair pt"><span>sole, rosa</span><span class="on" style="font-feature-settings:'ss02'">sole, rosa</span></p><p class="cap" lang="en">The spurred long s throughout. By default it appears only before c and s; elsewhere the book sets the pointed one.</p></div>
+    <div class="setc"><p class="tag">ss02</p><p class="pair pt"><span>sole, rosa</span><span class="on" style="font-feature-settings:'ss02'">sole, rosa</span></p><p class="cap" lang="en">The spurred long s throughout. By default it appears only before consonants, as in the book, which sets the pointed one before vowels.</p></div>
     <div class="setc"><p class="tag">ss03</p><p class="pair pt"><span>donde</span><span class="on" style="font-feature-settings:'ss03'">donde</span></p><p class="cap" lang="en">A second form of d, its ascender curled to the right. The book has 657 of the second and 2,745 of the first.</p></div>
-    <div class="setc"><p class="tag">ss04</p><p class="pair pt"><span>popolo</span><span class="on" style="font-feature-settings:'ss04'">popolo</span></p><p class="cap" lang="en">A second form of p: the foot turned to the left, no serif. The book has 187 of it among 810 p.</p></div>
-    <div class="setc"><p class="tag">ss05</p><p class="pair pt"><span>quale</span><span class="on" style="font-feature-settings:'ss05'">quale</span></p><p class="cap" lang="en">A second form of q, with the same foot. The book has 103 of it among 437 q.</p></div>
+    <div class="setc"><p class="tag">ss04</p><p class="pair pt"><span>popolo</span><span class="on" style="font-feature-settings:'ss04'">popolo</span></p><p class="cap" lang="en">A second form of p: the foot turned to the left, no serif. The book uses it 187 times in 810 appearances of p.</p></div>
+    <div class="setc"><p class="tag">ss05</p><p class="pair pt"><span>quale</span><span class="on" style="font-feature-settings:'ss05'">quale</span></p><p class="cap" lang="en">A second form of q, with the foot turned to the left as in the second form of p. The book uses it 103 times in 437 appearances of q.</p></div>
     <div class="setc"><p class="tag">ss06</p><p class="pair pt"><span>senza</span><span class="on" style="font-feature-settings:'ss06'">senza</span></p><p class="cap" lang="en">Short z throughout, in place of the long-tailed one.</p></div>
-    <div class="setc"><p class="tag">ss07</p><p class="pair pt"><span>questo</span><span class="on" style="font-feature-settings:'ss07'">questo</span></p><p class="cap" lang="en">Round s tied to t: 33 impressions beside 625 of the long one.</p></div>
-    <div class="setc"><p class="tag">ss08</p><p class="pair pt"><span>che quelle</span><span class="on" style="font-feature-settings:'ss08'">che quelle</span></p><p class="cap" lang="en">The qu sort: a small Q with the u standing on its tail, for a lowercase qu at the start of a word. The book sets it 88 times, about one such word in five.</p></div>
+    <div class="setc"><p class="tag">ss07</p><p class="pair pt"><span>questo</span><span class="on" style="font-feature-settings:'ss07'">questo</span></p><p class="cap" lang="en">Round s tied to t. The book has 33 impressions of this sort and 625 of the long s tied to t above it.</p></div>
+    <div class="setc"><p class="tag">ss08</p><p class="pair pt"><span>che quelle</span><span class="on" style="font-feature-settings:'ss08'">che quelle</span></p><p class="cap" lang="en">The qu sort: a small Q with the u above its tail, for a lowercase qu at the start of a word. The book sets it 88 times, about one such word in five.</p></div>
     <div class="setc"><p class="tag">ss09</p><p class="pair pt"><span>Amor</span><span class="on" style="font-feature-settings:'ss09'">Amor</span></p><p class="cap" lang="en">The swash A of the fount, as the book sets it at the head of a verse.</p></div>
-    <div class="setc"><p class="tag">ss10</p><p class="pair pt"><span>Qual</span><span class="on" style="font-feature-settings:'ss10'">Qual</span></p><p class="cap" lang="en">Short-tailed Q throughout. It is automatic before another capital.</p></div>
+    <div class="setc"><p class="tag">ss10</p><p class="pair pt"><span>Qual</span><span class="on" style="font-feature-settings:'ss10'">Qual</span></p><p class="cap" lang="en">Short-tailed Q throughout. It appears automatically before another capital.</p></div>
     <div class="setc"><p class="tag">ss11</p><p class="pair pt"><span>luogo &amp; tempo</span><span class="on" style="font-feature-settings:'ss11'">luogo &amp; tempo</span></p><p class="cap" lang="en">The fount’s second ampersand in place of the common one. The book prints the common one 791 times and this one 149 times.</p></div>
-    <div class="setc"><p class="tag">ss12</p><p class="pair pt"><span>In Fano. M. D. III.</span><span class="on" style="font-feature-settings:'ss12'">In Fano. M. D. III.</span></p><p class="cap" lang="en">Use midpoints as periods, as in the text of 1503.</p></div>
-    <div class="setc"><p class="tag">ss13</p><p class="pair pt"><span>chiara-mente</span><span class="on" style="font-feature-settings:'ss13'">chiara-mente</span></p><p class="cap" lang="en">The level hyphen of modern type. The fount’s own is a slanted stroke, which also serves it as a virgule.</p></div>
+    <div class="setc"><p class="tag">ss12</p><p class="pair pt"><span>In Fano .M.D.III.</span><span class="on" style="font-feature-settings:'ss12'">In Fano .M.D.III.</span></p><p class="cap" lang="en">Use midpoints as periods, as in the text of 1503.</p></div>
+    <div class="setc"><p class="tag">ss13</p><p class="pair pt"><span>chiara-mente</span><span class="on" style="font-feature-settings:'ss13'">chiara-mente</span></p><p class="cap" lang="en">The level hyphen of modern type. The original type uses the same slanted stroke as both a hyphen and virgule.</p></div>
   </div>
 
   <div class="abbr">
     <p class="pt" lang="it">nõ, tẽpo, dãno, q̃le, ꝑ che, præsente, è</p>
-    <p class="cap">Also included in Griffo’s original fount, and typed as their own characters in Petrarca: the titulus over a, e, i, o, u and q, the crossed p for <i>per</i>, æ, and è cast as one sort. The fount has no à: the book sets a, then a raised grave.</p>
+    <p class="cap">Also included in Griffo’s original fount, and typed as their own characters in Petrarca: the titulus over a, e, i, o, u and q (<span class="pt">ã, ẽ, ĩ, õ, ũ, q̃</span>), the crossed p (<span class="pt">ꝑ</span>) for <i>per</i>, æ, and è cast as one sort. The fount has no à: the book sets a, then a raised grave.</p>
   </div>
 </section>
 
@@ -247,23 +248,23 @@
   <div class="prose">
     <div>
       <h3 class="label">Fano, 1503</h3>
-      <p>In March 1501 the Venetian Senate gave the printer Aldus Manutius a ten-year privilege for his new italic type. The punches were the work of Francesco Griffo of Bologna, who had cut all of Aldus’s types, and the privileges that followed kept him from using his own invention for any other printer in Venetian territory.</p>
-      <p>Gershom Soncino had set up his press at Fano, on the Adriatic, a town under the control of Cesare Borgia and out of Venice’s reach. For him Griffo cut a second italic: about 12 point (twenty lines measure 86 mm, against 79 for the Aldine), a little larger than the type he had cut for Aldus, and with fewer ligatures.</p>
-      <p>Soncino first used it for a pocket Petrarch, the <i>Opere volgari di Messer Francesco Petrarcha</i>, finished on 7 July 1503:<sup class="cite"><a href="#note-et5r" id="ref-et5r-3">3</a></sup> an octavo of 200 leaves, 28 lines to the page, dedicated to Borgia. In the dedication he names “M. Francesco da Bologna” and claims the invention of the italic for him.<sup class="cite"><a href="#note-A6v" id="ref-A6v-2b">2</a></sup> Who that Francesco was stayed in dispute until 1883, when Adamo Rossi found him in a document as <i>Franciscus Griffus de Bononia</i>.</p>
+      <p>In March 1501 the Venetian Senate gave the printer Aldus Manutius a ten-year monopoly on a new innovation: italic type. The punches were the work of Francesco Griffo of Bologna, who had cut all of Aldus’s types, and the privileges that followed kept him from using his own invention for any other printer in Venetian territory.</p>
+      <p>Gershom Soncino had set up his press at Fano, on the Adriatic, a town under the control of Cesare Borgia and out of Venice’s reach. For him Griffo cut a second italic: about 12 point, a little larger than the type he had cut for Aldus, and with fewer ligatures.</p>
+      <p>Soncino first used it for a pocket Petrarch, the <i>Opere volgari di Messer Francesco Petrarcha</i>, finished on July 7, 1503:<sup class="cite"><a href="#note-et5r" id="ref-et5r-3">3</a></sup> an octavo of 200 leaves, 28 lines to the page, dedicated to Borgia. In the dedication he names “M. Francesco da Bologna” and claims the invention of the italic for him.<sup class="cite"><a href="#note-A6v" id="ref-A6v-2b">2</a></sup> The identity of that Francesco stayed in dispute until 1883, when Adamo Rossi found him in a document as <i>Franciscus Griffus de Bononia</i>.</p>
       <p>Antonio Panizzi, in 1858, thought the book printed “in a fine italic, somewhat broader than Aldus’s text and, to my mind, more beautiful.”</p>
     </div>
     <div>
       <h3 class="label">From the page to the font</h3>
       <p>Pandion Petrarca is measured from one copy of that book, the John Rylands Library’s in Manchester, as the library has digitized it. On 141 of its pages every piece of type was found and sorted. Up to 350 impressions of each sort were laid over one another, so that broken letters and blots cancel out; the spread of the ink was measured and taken off, leaving an estimate of the face of the metal.</p>
-      <p>Each letter was then drawn on that estimate as a punchcutter cuts and a type designer draws: straight stems of one weight, level feet, plain curves. The drawings began from the outlines of two open typefaces, Coelacanth Italic for the lowercase and EB Garamond for the capitals, and each was painstakingly redrawn in an effort to match what was judged to be Griffo’s original intent.</p>
+      <p>Each letter was then drawn on that estimate as a punchcutter cuts and a type designer draws: with straight stems of one weight, level feet, and plain curves. The drawings began from the outlines of two open typefaces, Coelacanth Italic for the lowercase and EB Garamond for the capitals, and each was painstakingly redrawn in an effort to match what was judged to be Griffo’s original intent.</p>
       <p>The widths of the lowercase are the bodies of the metal sorts, determined from the positions of some 100,000 pairs of neighboring letters. The default behavior of the font when typing was chosen based on the frequency of different characters in the original text.</p>
     </div>
     <div>
       <h3 class="label">What is not Griffo’s</h3>
-      <p>The fount has no j, k or w and no J, K, U or W, and its Y survives in two broken impressions. Those letters were designed by hand to match the rest. So are the accents other than the grave and the titulus, the exclamation mark, the quotation marks and the dashes. The table above shows the origin of every glyph.</p>
+      <p>Griffo’s fount has no j, k or w and no J, K, U or W, and its Y survives only in two broken impressions. Those letters were designed by hand to match the rest. So are the exclamation mark, the dashes and the bullet. The table above shows the origin of every glyph.</p>
       <p>There are no Arabic numerals, because the book uses only Roman numerals.</p>
       <p>Where a punch is regular the font is regular: one stem weight, feet on one line, one serif for the capitals. What every impression of a sort agrees on is kept, even where it is uneven: the short letters lean more than the ascenders, d stands taller than b, h and l, and the second stroke of u stands lower than its first.</p>
-      <p>Any attempt to resurrect a historic typeface is bound to include the opinions and aesthetic choices of the modern designer. Petrarca does its best to honor Griffo’s intent with the original type, but that effort hinges on making debatable choices about his own vision of the idealized letterforms and where he was limited by the medium (and where we’re limited by what’s been lost in the intervening centuries).</p>
+      <p>Any attempt to resurrect a historic typeface is bound to include the opinions and aesthetic choices of the modern designer. Petrarca does its best to honor Griffo’s intent with the original type, but that effort hinges on making debatable assumptions about the idealized letterforms he imagined, the limitations of the medium he used, and the information lost in the intervening centuries.</p>
     </div>
   </div>
 </section>
@@ -277,8 +278,8 @@
 
   <div class="dl">
     <div class="dlmain">
-      <a class="btn" href="download/PandionPetrarca-1.4.zip" download><span class="bw">Download</span> <span class="ver">version 1.4</span></a>
-      <p class="fine">Pandion Petrarca Italic, version 1.400 · <span data-size="zip">101 KB</span><br>OTF, TTF, WOFF2, the license and a short guide</p>
+      <a class="btn" href="download/PandionPetrarca-1.5.zip" download><span class="bw">Download</span> <span class="ver">version 1.5</span></a>
+      <p class="fine">Pandion Petrarca Italic, version 1.500 · <span data-size="zip">101 KB</span><br>OTF, TTF, WOFF2, the license and a short guide</p>
       <ul class="files">
         <li><a href="fonts/PandionPetrarca-Italic.otf" download>PandionPetrarca-Italic.otf</a><span data-size="otf">74 KB</span></li>
         <li><a href="fonts/PandionPetrarca-Italic.ttf" download>PandionPetrarca-Italic.ttf</a><span data-size="ttf">86 KB</span></li>
@@ -289,7 +290,7 @@
 
     <div class="use">
       <h3 class="label">On your computer</h3>
-      <p>Open the .otf and choose Install. The font is listed as <i>Pandion Petrarca</i>, style Italic. In layout programs the long s and the ligatures appear as you type, and the stylistic sets are in the OpenType menu. Microsoft Word leaves ligatures off: turn on Font › Advanced › Ligatures › Standard Only for the setting of 1503, or leave it for plain modern text.</p>
+      <p>Open the .otf and choose Install. The font is listed as <i>Pandion Petrarca</i>, style Italic. In layout programs the long s and the ligatures appear as you type, and the stylistic sets are in the OpenType menu. Microsoft Word leaves ligatures off: turn on Font › Advanced › Ligatures › Standard Only for the setting of 1503.</p>
 
       <h3 class="label">On a website</h3>
       <div class="code">
@@ -313,16 +314,39 @@
         <li>One style: the italic, as in Soncino’s book.</li>
         <li>No Arabic numerals.</li>
         <li>Unhinted. It is at its best in print and on high-resolution screens.</li>
-        <li>The accents are a selection: grave, acute, dieresis, tilde and a few more. Italian and Spanish are complete; there is no circumflex, cedilla or ß yet, along with many of the modern signs that appear on a computer keyboard (@, %, /, <i>&amp;</i>c.). The table above shows exactly what is there.</li>
+        <li>The font has a handful of accents, including grave, acute, dieresis, and tilde. Italian and Spanish are complete; there is no circumflex, cedilla or ß yet, along with many of the modern signs that appear on a computer keyboard (@, %, /, <i>&amp;</i>c.). The table above shows what the font includes.</li>
       </ul>
 
       <h3 class="label">License</h3>
-      <p>The <a href="OFL.txt">SIL Open Font License 1.1</a>: free to use, change and pass on, for any purpose, in print and on the web. It may not be sold by itself, and changed versions stay under the same license.</p>
+      <p>Petrarca is under the <a href="OFL.txt">SIL Open Font License 1.1</a>, and is free to use, change and pass on, for any purpose, in print and on the web. It may not be sold by itself, and changed versions stay under the same license.</p>
 
       <h3 class="label">Credits</h3>
-      <p>The letters began from <a href="https://gitlab.com/Fuzzypeg/coelacanth" rel="noopener">Coelacanth Italic</a> by Ben Whitmore and <a href="https://github.com/octaviopardo/EBGaramond12" rel="noopener">EB Garamond</a> by Georg Duffner and Octavio Pardo, both under the same license. The sorts were measured from the digitized copy of the <a href="https://www.digitalcollections.manchester.ac.uk/view/PR-SPCC-16096" rel="noopener">John Rylands Library, The University of Manchester</a> (Special Collections 16096).</p>
+      <p>The forms of letters used two fonts as a starting point: <a href="https://gitlab.com/Fuzzypeg/coelacanth" rel="noopener">Coelacanth Italic</a> by Ben Whitmore and <a href="https://github.com/octaviopardo/EBGaramond12" rel="noopener">EB Garamond</a> by Georg Duffner and Octavio Pardo, both under the same license. The sorts were measured from the digitized copy of the <a href="https://www.digitalcollections.manchester.ac.uk/view/PR-SPCC-16096" rel="noopener">John Rylands Library, The University of Manchester</a> (Special Collections 16096).</p>
     </div>
   </div>
+</section>
+
+<!-- vii ---------------------------------------------------------------- -->
+<section id="requests" class="wrap">
+  <header class="sh">
+    <span class="num pt" aria-hidden="true">vii</span>
+    <h2 class="pt">Requests</h2>
+    <p class="sub">A letter that looks wrong, a pair that sits badly, a character you need that the font lacks: say so here. Sending opens a new issue on the font’s public page on GitHub, filled in with what you wrote; post it from there (a free GitHub account is needed).</p>
+  </header>
+
+  <form id="request" class="request" action="https://github.com/lukebradford/pandion-web/issues/new" method="get" target="_blank">
+    <fieldset class="presets">
+      <legend class="label">Kind of request</legend>
+      <label><input type="radio" name="kind" value="Fix" checked><span>A fix</span></label>
+      <label><input type="radio" name="kind" value="Addition"><span>An addition</span></label>
+    </fieldset>
+    <label class="field"><span class="label">Character or words concerned <i>(optional)</i></span>
+      <input type="text" name="what" maxlength="80" autocomplete="off" placeholder="e.g. the g, or ſt, or ŵ"></label>
+    <label class="field"><span class="label">What should change</span>
+      <textarea name="text" rows="5" required></textarea></label>
+    <input type="hidden" name="title"><input type="hidden" name="body">
+    <p><button type="submit" class="btn"><span class="bw">Send</span> <span class="ver">opens GitHub</span></button></p>
+  </form>
 </section>
 
 <section id="notes" class="wrap" aria-labelledby="notes-h">
@@ -339,7 +363,7 @@
 <footer class="foot"><div class="wrap">
   <p class="wordmark pt">Pandion</p>
   <p>Pandion is a type foundry focused on restoration of historical typefaces, run by Luke Bradford. Petrarca is its first release.</p>
-  <p class="fine">Pandion Petrarca 1.1, December 2026 · This page is set in Pandion Petrarca and EB Garamond.</p>
+  <p class="fine">Pandion Petrarca 1.5, December 2026 · This page is set in Pandion Petrarca and EB Garamond.</p>
 </div></footer>
 
 <script src="js/site.js" defer></script>

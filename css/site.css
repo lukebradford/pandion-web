@@ -148,6 +148,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   color: var(--red); overflow: hidden; white-space: pre;
 }
 @media (max-width: 40rem) { .band span:nth-child(n+7) { display: none; } }
+.band-pt { margin-top: clamp(3.5rem, 9vw, 7.5rem); }
 
 /* ---------------------------------------------------------------- sections */
 main > section { padding-block: clamp(3.5rem, 9vw, 7.5rem) 0; }
@@ -241,7 +242,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .pair span:first-child { color: var(--muted); }
 .cap { font-size: 1rem; line-height: 1.4; color: var(--soft); }
 .abbr { margin-top: clamp(2rem, 5vw, 3.5rem); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 4vw, 4rem); align-items: center; }
-.abbr .pt { font-size: clamp(1.8rem, 4.2vw, 3.4rem); line-height: 1.15; color: var(--red); }
+.abbr > .pt { font-size: clamp(1.8rem, 4.2vw, 3.4rem); line-height: 1.15; color: var(--red); }
 @media (max-width: 60rem) { .abbr { grid-template-columns: 1fr; } }
 
 /* -------------------------------------------------------------- characters */
@@ -315,6 +316,26 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .know { padding-left: 1.1em; display: grid; gap: .3rem; }
 .know li::marker { color: var(--red); }
 @media (max-width: 60rem) { .dl { grid-template-columns: minmax(0, 1fr); } .dlmain { position: static; } }
+
+/* ----------------------------------------------------------------- request */
+.request { display: grid; gap: 1.2rem; max-width: 40em; }
+.request fieldset { border: 0; padding: 0; margin: 0; align-items: center; }
+.request legend { margin-bottom: .45rem; }
+.request fieldset label { position: relative; }
+.request fieldset input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.request fieldset span { display: inline-block; border: 1px solid var(--rule); border-radius: 999px; padding: .12rem .85rem .2rem; font-size: 1rem; color: var(--soft); }
+.request fieldset label:hover span { border-color: var(--ink); color: var(--ink); }
+.request fieldset input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.request fieldset input:focus-visible + span { outline: 2px solid var(--red); outline-offset: 3px; }
+.field { display: grid; gap: .35rem; }
+.field i { font-variant-caps: normal; letter-spacing: 0; }
+.field input, .field textarea {
+  font: inherit; color: var(--ink); background: var(--leaf); width: 100%;
+  border: 1px solid var(--rule); border-radius: 2px; padding: .5rem .7rem;
+}
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--red); }
+.field textarea { resize: vertical; min-height: 7rem; }
+.request .btn { border: 0; cursor: pointer; }
 
 /* ------------------------------------------------------------------ footer */
 /* ------------------------------------------------------------------ notes */
