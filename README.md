@@ -10,8 +10,8 @@ dependencies, no requests to other hosts.
 
 | | |
 |---|---|
-| `fonts/PandionPetrarca-Italic.{otf,ttf,woff2}` | the font, version 1.500 |
-| `download/PandionPetrarca-1.5.zip` | the three files, the license and a short guide |
+| `fonts/PandionPetrarca-Italic.{otf,ttf,woff2}` | the font, version 1.600 |
+| `download/PandionPetrarca-1.6.zip` | the three files, the license and a short guide |
 | `data/glyphs.json` | every glyph (outline, width, origin) for the character table |
 | `fonts/site/` | EB Garamond, subset, for the page's small print |
 
