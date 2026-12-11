@@ -80,19 +80,6 @@
       setTimeout(() => (b.textContent = "Copy"), 1600);
     });
 
-  // ------------------------------------------------------------ request form
-  // The form opens GitHub's new-issue page with a title and a body filled in; nothing is sent from here.
-  const req = $("#request");
-  if (req)
-    req.addEventListener("submit", () => {
-      const f = req.elements, kind = f.kind.value, what = f.what.value.trim(), text = f.text.value.trim();
-      f.title.value = `${kind}: ${what || text.split("\n")[0].slice(0, 60)}`;
-      f.body.value = `**Kind:** ${kind}\n**Concerns:** ${what || "(not given)"}\n\n${text}\n\n---\nSent from the Pandion Petrarca page, font version ${document.querySelector(".btn .ver")?.textContent.replace("version ", "") || ""}.`;
-      // only title and body go in the address
-      for (const n of ["kind", "what", "text"]) for (const e of req.querySelectorAll(`[name="${n}"]`)) e.disabled = true;
-      setTimeout(() => { for (const e of req.querySelectorAll("[disabled]")) e.disabled = false; }, 0);
-    });
-
   // ---------------------------------------------------------- character table
   const grid = $("#grid");
   if (!grid) return;
