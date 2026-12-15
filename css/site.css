@@ -81,9 +81,9 @@ body {
   font-kerning: normal;
 }
 .pt.plain { font-feature-settings: "liga" 0, "calt" 0, "clig" 0; }
-.pt.swash { font-feature-settings: "ss09", "ss02"; }
-/* English set in Petrarca takes its modern spacing (ss02); the Italian keeps the spacing of the sorts. */
-.wordmark.pt, .hero h1, .sh .pt { font-feature-settings: "ss02"; }
+.pt.swash { font-feature-settings: "ss09"; }
+/* English set in Petrarca is as the font types it: round s, modern spacing. Text from the book is set as in 1503. */
+.pt.book { font-feature-settings: "ss14"; }
 
 p, h1, h2, h3, ul, dl, figure, blockquote, pre { margin: 0; }
 a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness: 1px; text-underline-offset: .18em; }
@@ -100,6 +100,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   color: var(--muted);
   font-weight: 400;
 }
+.feat { font-feature-settings: "lnum"; white-space: nowrap; }
 .fine { font-size: 1rem; color: var(--muted); line-height: 1.45; }
 
 /* ---------------------------------------------------------------- masthead */
@@ -123,7 +124,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* -------------------------------------------------------------------- hero */
 .hero { padding-top: clamp(2.5rem, 8vw, 6rem); padding-bottom: clamp(2rem, 5vw, 4rem); }
-.over { font-size: clamp(1.5rem, 3.2vw, 2.7rem); letter-spacing: .28em; color: var(--red); margin-left: .35em; }
+.over { font-size: clamp(1.5rem, 3.2vw, 2.7rem); letter-spacing: .28em; color: var(--red); margin-left: .35em; font-feature-settings: "ss02"; }
 .hero h1 {
   font-size: clamp(5.5rem, 29vw, 25rem);
   line-height: .86;
@@ -172,7 +173,7 @@ main > section { padding-block: clamp(3.5rem, 9vw, 7.5rem) 0; }
 .verse .vh span { margin-left: 1.14em; }
 .verse .l { display: block; padding-left: .48em; white-space: nowrap; }
 .verse .l.f { padding-left: 0; }
-.verse .l.qu { font-feature-settings: "ss08"; }
+.verse .l.qu { font-feature-settings: "ss14", "ss08"; }
 .leafnote { display: grid; gap: .9rem; color: var(--soft); padding-top: .4rem; max-width: 30em; position: sticky; top: 5.5rem; }
 @media (max-width: 60rem) { .leafrow { grid-template-columns: 1fr; } .leafnote { position: static; } }
 
@@ -237,6 +238,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 }
 
 .h3 { margin: clamp(2.5rem, 6vw, 4.5rem) 0 1.1rem; }
+.h3 + .sub { margin: -.6rem 0 1.4rem; max-width: 38em; color: var(--soft); }
 .sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr)); border: solid var(--rule); border-width: 1px 0 0 1px; }
 .setc { border: solid var(--rule); border-width: 0 1px 1px 0; padding: 1rem 1.25rem 1.3rem; display: grid; gap: .35rem; align-content: start; }
 .tag { font-size: .8rem; letter-spacing: .06em; color: var(--red); font-feature-settings: "lnum"; text-transform: uppercase; }

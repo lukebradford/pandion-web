@@ -15,8 +15,10 @@
     english: "Francesco Griffo of Bologna cut this exquisite, civilized italic for a pocket Petrarch completed on the seventh of July, MDIII. Type here to test it.",
     petrarch: "Come talhora al caldo tempo sole\nSimplicetta farfalla al lume auezza\nVolar ne gliocchi altrui per sua vaghezza;\nOnd’auen, ch’ella more, altri si dole:",
     latin: "Qui Graiis dedit Aldus, en Latinis dat nunc grammata scalpta dædalei Francisci manibus Bononiensis.",
-    alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\nff ct ll st ss sp fa fe fi fo fu sa se si so su & æ œ ĳ ꝑ\n.,:;·!?¡¿‘’“”()-–—…",
+    alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\nff ct ll ſt ſſ ſp fa fe fi fo fu ſa ſe ſi ſo ſu & æ œ ĳ ꝑ\n.,:;·!?¡¿‘’“”()-–—…",
   };
+  // Text of the period is shown as the book would set it; the rest as the font types.
+  const PERIOD = ["petrarch", "latin"];
   const stage = $("#stage");
   if (stage) {
     const size = $("#t-size"), lead = $("#t-lead"), css = $("#t-css");
@@ -55,6 +57,8 @@
       b.addEventListener("click", () => {
         stage.textContent = PRESETS[b.dataset.preset];
         for (const o of $$("[data-preset]")) o.setAttribute("aria-pressed", o === b);
+        $(".chip[data-feat='ss14']").setAttribute("aria-pressed", PERIOD.includes(b.dataset.preset));
+        features();
       });
     // Pasted text comes in plain, so that the tester shows this font and nothing else.
     stage.addEventListener("paste", (e) => {
