@@ -81,9 +81,9 @@ body {
   font-kerning: normal;
 }
 .pt.plain { font-feature-settings: "liga" 0, "calt" 0, "clig" 0; }
-.pt.swash { font-feature-settings: "ss09", "ss14"; }
-/* English set in Petrarca takes its modern spacing (ss14); the Italian keeps the spacing of the sorts. */
-.wordmark.pt, .hero h1, .sh .pt { font-feature-settings: "ss14"; }
+.pt.swash { font-feature-settings: "ss09", "ss02"; }
+/* English set in Petrarca takes its modern spacing (ss02); the Italian keeps the spacing of the sorts. */
+.wordmark.pt, .hero h1, .sh .pt { font-feature-settings: "ss02"; }
 
 p, h1, h2, h3, ul, dl, figure, blockquote, pre { margin: 0; }
 a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness: 1px; text-underline-offset: .18em; }
