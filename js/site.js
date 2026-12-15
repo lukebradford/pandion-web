@@ -110,7 +110,7 @@
       for (const sec of font.sections) {
         const h = el("h3", { class: "label" });
         h.textContent = sec.title;
-        const box = el("div", { class: "cells" });
+        const box = el("div", { class: "cells " + sec.id });
         for (const g of font.list.filter((g) => g.s === sec.id)) {
           const span = Math.max(W, g.b[2] - g.b[0] + 80);
           const b = el("button", { type: "button", class: "g", "aria-pressed": "false", "aria-label": `${label(g)} (${g.n})`, title: g.n });
