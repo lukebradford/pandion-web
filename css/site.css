@@ -256,6 +256,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .k { width: .55rem; height: .55rem; border-radius: 50%; border: 1.5px solid currentColor; display: inline-block; flex: none; }
 .k.fount { background: currentColor; }
 .k.derived { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.k.adopted { border-radius: 0; }
 
 .glyphs { display: grid; grid-template-columns: minmax(0, 1fr) clamp(17rem, 30%, 24rem); gap: clamp(1.25rem, 3vw, 3rem); align-items: start; }
 .grid h3 { margin: 1.75rem 0 .6rem; }

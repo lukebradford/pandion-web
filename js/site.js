@@ -87,7 +87,7 @@
   // ---------------------------------------------------------- character table
   const grid = $("#grid");
   if (!grid) return;
-  const KIND = { fount: "A sort of the 1503 fount", derived: "Made from sorts of the fount", designed: "Designed: the fount has none" };
+  const KIND = { fount: "A sort of the 1503 fount", derived: "Made from sorts of the fount", designed: "Designed: the fount has none", adopted: "Adopted unchanged from EB Garamond: the fount has none" };
   const kb = (n) => Math.round(n / 1024) + " KB";
 
   fetch("data/glyphs.json")
