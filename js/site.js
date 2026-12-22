@@ -15,7 +15,7 @@
     english: "Francesco Griffo of Bologna cut this exquisite, civilized italic for a pocket Petrarch completed on the seventh of July, MDIII. Type here to test it.",
     petrarch: "Come talhora al caldo tempo sole\nSimplicetta farfalla al lume auezza\nVolar ne gliocchi altrui per sua vaghezza;\nOnd’auen, ch’ella more, altri si dole:",
     latin: "Qui Graiis dedit Aldus, en Latinis dat nunc grammata scalpta dædalei Francisci manibus Bononiensis.",
-    alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\nff ct ll ſt ſſ ſp fa fe fi fo fu ſa ſe ſi ſo ſu & æ œ ĳ ꝑ\n.,:;·!?¡¿‘’“”()-–—…",
+    alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghi\u200cjklmnopqrstuvwxyz\nff ct ll ſt ſſ ſp fa fe fi fo fu ſa ſe ſi ſo ſu & æ œ ĳ ꝑ\n.,:;·!?¡¿‘’“”()-–—…",
   };
   // Text of the period is shown as the book would set it; the rest as the font types.
   const PERIOD = ["petrarch", "latin"];
