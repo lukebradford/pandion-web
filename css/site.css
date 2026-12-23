@@ -84,6 +84,10 @@ body {
 .pt.swash { font-feature-settings: "ss09"; }
 /* English set in Petrarca is as the font types it: round s, modern spacing. Text from the book is set as in 1503. */
 .pt.book { font-feature-settings: "ss14"; }
+/* The word space of 1503 (ss02, ss14) is a narrower glyph, 116 units for 160. Safari paints the wide one all the same:
+   site.js measures that and sets --space-1503 to the difference (-.044em), which takes it back here. Elsewhere the
+   property is not set and the word spacing stays 0. */
+.pt.book, .over, .s1503 { word-spacing: var(--space-1503, 0em); }
 
 p, h1, h2, h3, ul, dl, figure, blockquote, pre { margin: 0; }
 a { color: inherit; text-decoration-color: var(--red); text-decoration-thickness: 1px; text-underline-offset: .18em; }
@@ -166,7 +170,8 @@ main > section { padding-block: clamp(3.5rem, 9vw, 7.5rem) 0; }
 .leaf {
   background: var(--leaf);
   border: 1px solid var(--rule);
-  padding: clamp(1.5rem, 5vw, 4.25rem) clamp(1.1rem, 4.5vw, 4rem) clamp(2rem, 6vw, 5rem);
+  --side: clamp(1.1rem, 4.5vw, 4rem);
+  padding: clamp(1.5rem, 5vw, 4.25rem) var(--side) clamp(2rem, 6vw, 5rem);
   overflow: hidden;
 }
 /* Set solid, as the book is: its lines stand one body (1,000 units) apart on i3r and A6v. */
@@ -177,15 +182,25 @@ main > section { padding-block: clamp(3.5rem, 9vw, 7.5rem) 0; }
 .verse .vh span { margin-left: 1.72em; }
 .verse .l { display: block; padding-left: .48em; white-space: nowrap; }
 .verse .l.f { padding-left: 0; }
-.verse .l.qu { font-feature-settings: "ss14", "ss08"; }
-/* Words where the book has the second d (ss03), the second p (ss04) or the second ampersand (ss11). */
+.verse .l.qu, .book .qu { font-feature-settings: "ss14", "ss08"; }
+/* Words where the book has the second d (ss03), the second p (ss04), the second ampersand (ss11)
+   or the round s tied to t (ss07). The space after such a word is inside its span, at the end: a space by itself
+   between two spans is as wide as the font's own space in Firefox, not as the book's. */
 .book .d2 { font-feature-settings: "ss14", "ss03"; }
 .book .p2 { font-feature-settings: "ss14", "ss04"; }
 .book .a2 { font-feature-settings: "ss14", "ss11"; }
+.book .d2.a2 { font-feature-settings: "ss14", "ss03", "ss11"; }
+.book .st { font-feature-settings: "ss14", "ss07"; }
 /* A round s where the book has one before a letter (Laſsãdo): the spacing and points of 1503 without the long s. */
 .book .rs { font-feature-settings: "ss02", "ss12"; }
 .leafnote { display: grid; gap: .9rem; color: var(--soft); padding-top: .4rem; max-width: 30em; position: sticky; top: 5.5rem; }
-@media (max-width: 60rem) { .leafrow { grid-template-columns: 1fr; } .leafnote { position: static; } }
+@media (max-width: 60rem) {
+  .leafrow { grid-template-columns: 1fr; }
+  .leafnote { position: static; }
+  /* In one column the sonnet is as large as the leaf allows, up to its largest size beside the note: its longest
+     line, 14.6 em with its indent, runs nearly from one side of the leaf to the other. */
+  .verse { font-size: min(calc((100vw - 2 * var(--pad) - 2 * var(--side) - 2px) / 14.75), 2.05rem); }
+}
 
 .fall { margin-top: clamp(3rem, 7vw, 6rem); border-top: 1px solid var(--rule); }
 .fl { display: grid; grid-template-columns: minmax(2.5rem, 7%) 1fr; column-gap: 1rem; align-items: baseline; border-bottom: 1px solid var(--rule); padding: .55rem 0 .7rem; }
@@ -195,11 +210,20 @@ main > section { padding-block: clamp(3.5rem, 9vw, 7.5rem) 0; }
 .fl:nth-child(n+6) p { max-width: 62em; line-height: 1.32; text-wrap: pretty; }
 
 .witness { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); margin-top: clamp(3rem, 7vw, 6rem); align-items: start; }
-/* Leading chosen so the passage stands about as tall as the gloss beside it (at the full width of the page). */
-.witness blockquote { font-size: clamp(1.3rem, 2.15vw, 1.8rem); line-height: 1.33; hyphens: none; text-align: justify; text-align-last: justify; word-spacing: -.05em; }
+/* Leading chosen so the passage stands about as tall as the gloss beside it (at the full width of the page).
+   Its word space is closed up by .05 em from the book's 116 units, to 66 in every browser: Safari's wide
+   space is taken back here as well (.pt.book above is not applied here). */
+.witness blockquote { font-size: clamp(1.3rem, 2.15vw, 1.8rem); line-height: 1.33; hyphens: none; text-align: justify; text-align-last: justify; }
+.witness blockquote.book { word-spacing: calc(-.05em + var(--space-1503, 0em)); }
 .gloss { display: grid; gap: .9rem; color: var(--soft); }
 .gloss .src { font-size: 1rem; color: var(--muted); }
-@media (max-width: 60rem) { .witness { grid-template-columns: 1fr; } }
+/* In one column there is no gloss beside the passage to square it against: its last line ends where it ends. A last
+   line is not spread out, so its words need a word space they can be read with: 110 units in every browser
+   (what Safari on a phone has had here all along), not the 66 that .05 em leaves of the book's space. */
+@media (max-width: 60rem) {
+  .witness { grid-template-columns: 1fr; }
+  .witness blockquote.book { text-align-last: auto; word-spacing: calc(-.006em + var(--space-1503, 0em)); }
+}
 
 /* ------------------------------------------------------------------ tester */
 .tester { border: 1px solid var(--rule); background: var(--leaf); }
@@ -273,9 +297,10 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .grid h3 { margin: 1.75rem 0 .6rem; }
 .grid h3:first-child { margin-top: 0; }
 .cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.1rem, 1fr)); border: solid var(--rule); border-width: 1px 0 0 1px; }
-/* The ligatures are wider than a letter: their cells are wider, at the same height, so the mark of origin clears them. */
-.cells.ligatures { grid-template-columns: repeat(auto-fill, minmax(5.1rem, 1fr)); }
-.cells.ligatures .g { aspect-ratio: 1.25 / 1.12; }
+/* The ligatures are wider than a letter, and the tail of Q runs far past its body: their cells are wider, at the same
+   height, so every glyph of the table is at one scale and the mark of origin clears it. */
+.cells.upper, .cells.ligatures { grid-template-columns: repeat(auto-fill, minmax(5.1rem, 1fr)); }
+.cells.upper .g, .cells.ligatures .g { aspect-ratio: 1.25 / 1.12; }
 .g { position: relative; border: solid var(--rule); border-width: 0 1px 1px 0; aspect-ratio: 1 / 1.12; display: grid; place-items: center; transition: background .1s; }
 .g svg { width: 100%; height: 100%; display: block; fill: var(--ink); }
 .g:hover { background: var(--leaf); }

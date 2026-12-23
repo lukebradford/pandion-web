@@ -10,6 +10,33 @@
     return e;
   };
 
+  // ------------------------------------------- the word space of 1503 in Safari
+  // ss02 and ss14 give the word space a narrower glyph (116 units for the font's 160). WebKit paints every space at
+  // the width of the font's own, whatever glyph a feature has put there, yet lays a line out with the narrow one: a
+  // line of several words runs past the room it was given, and a word in a span of its own stands hard against the
+  // word before it ("miodãno"). With any word-spacing set, WebKit lays a line out as it paints it. So where a browser
+  // paints the wide space, the difference is measured here and put in --space-1503, which the stylesheet gives as
+  // word-spacing to text set with those features. In other browsers nothing is set and nothing changes.
+  let wideSpace = 0;      // em by which this browser paints the word space of 1503 too wide
+  const measured = !(document.fonts && document.fonts.load) ? Promise.resolve() : document.fonts.load('italic 1em "Pandion Petrarca"').then((f) => {
+    if (!f.length) return;
+    const probe = el("span", { class: "pt", style: "position:absolute;visibility:hidden;white-space:pre;font-size:100px;font-feature-settings:'ss02'" });
+    probe.textContent = "o o o o o";
+    document.body.append(probe);
+    const at = (i) => {
+      const r = document.createRange();
+      r.setStart(probe.firstChild, i);
+      r.setEnd(probe.firstChild, i + 1);
+      return r.getBoundingClientRect();
+    };
+    // Where the last o is painted, against where the line has room for it, over four spaces at 100 px.
+    const drift = at(8).left - (probe.getBoundingClientRect().right - at(0).width);
+    probe.remove();
+    if (!(drift > 4)) return;
+    wideSpace = Math.round(drift * 2.5) / 1000;
+    document.documentElement.style.setProperty("--space-1503", -wideSpace + "em");
+  }).catch(() => {});
+
   // ------------------------------------------------------------- type tester
   const PRESETS = {
     english: "Francesco Griffo of Bologna cut this exquisite, civilized italic for a pocket Petrarch completed on the seventh of July, MDIII. Type here to test it.",
@@ -46,6 +73,7 @@
         }
       const value = parts.length ? parts.join(", ") : "normal";
       stage.style.fontFeatureSettings = value;
+      stage.style.wordSpacing = wideSpace && /"ss(02|14)"/.test(value) ? -wideSpace + "em" : "";
       css.textContent = `font-feature-settings: ${value};`;
     };
     for (const chip of $$(".chip"))
@@ -60,6 +88,7 @@
         $(".chip[data-feat='ss14']").setAttribute("aria-pressed", PERIOD.includes(b.dataset.preset));
         features();
       });
+    measured.then(features);
     // Pasted text comes in plain, so that the tester shows this font and nothing else.
     stage.addEventListener("paste", (e) => {
       e.preventDefault();
@@ -99,11 +128,14 @@
       for (const g of font.list) counts[g.k] = (counts[g.k] || 0) + 1;
       for (const e of $$("[data-n]")) e.textContent = counts[e.dataset.n] || 0;
 
-      // One box for every cell: the body of the type, wide enough for the widest sort.
+      // One scale for every cell: the body of the type from top to bottom. A cell shows as much to either side as its
+      // shape allows (the capitals and the ligatures have wider ones: site.css).
       const top = font.ascender + 40, bottom = font.descender - 40, H = top - bottom, W = 1000;
-      // A glyph is centered on its body, or on its ink where that runs past the body (the tail of Q, a combining mark).
+      // A glyph is centered on its body. In a cell it is centered on its ink where that would otherwise run out of the
+      // cell (the tail of Q); in the large view on body and ink together (the tail of Q, a combining mark).
       const reach = (g) => [Math.min(g.w ? 0 : g.b[0], g.b[0]), Math.max(g.w, g.b[2])];
       const center = (g, far) => (far ? (reach(g)[0] + reach(g)[1]) / 2 : g.w ? g.w / 2 : (g.b[0] + g.b[2]) / 2);
+      const inCell = (g, view) => (Math.max(center(g) - g.b[0], g.b[2] - center(g)) > view / 2 - 30 ? (g.b[0] + g.b[2]) / 2 : center(g));
       const label = (g) => {
         if (!g.u.length) return g.n;
         const ch = String.fromCodePoint(g.u[0]);
@@ -115,17 +147,22 @@
         const h = el("h3", { class: "label" });
         h.textContent = sec.title;
         const box = el("div", { class: "cells " + sec.id });
+        const made = [];
         for (const g of font.list.filter((g) => g.s === sec.id)) {
-          const span = Math.max(W, g.b[2] - g.b[0] + 80);
           const b = el("button", { type: "button", class: "g", "aria-pressed": "false", "aria-label": `${label(g)} (${g.n})`, title: g.n });
-          const svg = el("svg", { viewBox: `${center(g) - span / 2} ${-top} ${span} ${H}`, "aria-hidden": "true" }, SVG);
+          const svg = el("svg", { "aria-hidden": "true" }, SVG);
           svg.append(el("path", { d: g.d, transform: "scale(1,-1)" }, SVG));
           b.append(svg, el("span", { class: "k " + g.k }));
           b.addEventListener("click", () => show(g, b, true));
           box.append(b);
+          made.push([g, svg]);
           cells.push([g, b]);
         }
         grid.append(h, box);
+        // The width a cell of this section shows, in the units of the font, from the shape the stylesheet gives it.
+        const shape = box.firstElementChild.getBoundingClientRect();
+        const view = shape.height ? (H * shape.width) / shape.height : W;
+        for (const [g, svg] of made) svg.setAttribute("viewBox", `${inCell(g, view) - view / 2} ${-top} ${view} ${H}`);
       }
 
       // The glyph large, on the lines of the type, between the edges of its body.
