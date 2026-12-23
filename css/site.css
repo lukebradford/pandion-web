@@ -213,15 +213,17 @@ main > section { padding-block: clamp(3.5rem, 9vw, 7.5rem) 0; }
 /* Leading chosen so the passage stands about as tall as the gloss beside it (at the full width of the page).
    Its word space is closed up by .05 em from the book's 116 units, to 66 in every browser: Safari's wide
    space is taken back here as well (.pt.book above is not applied here). */
-.witness blockquote { font-size: clamp(1.3rem, 2.15vw, 1.8rem); line-height: 1.33; hyphens: none; text-align: justify; text-align-last: justify; }
+.witness blockquote { font-size: clamp(1.3rem, 2.15vw, 1.8rem); line-height: 1.41; hyphens: none; text-align: justify; text-align-last: justify; }
 .witness blockquote.book { word-spacing: calc(-.05em + var(--space-1503, 0em)); }
 .gloss { display: grid; gap: .9rem; color: var(--soft); }
 .gloss .src { font-size: 1rem; color: var(--muted); }
-/* In one column there is no gloss beside the passage to square it against: its last line ends where it ends. A last
+/* In one column there is no gloss beside the passage to square it against: it keeps the leading it had before the
+   gloss grew by a line (1.33), and its last line ends where it ends. A last
    line is not spread out, so its words need a word space they can be read with: 110 units in every browser
    (what Safari on a phone has had here all along), not the 66 that .05 em leaves of the book's space. */
 @media (max-width: 60rem) {
   .witness { grid-template-columns: 1fr; }
+  .witness blockquote { line-height: 1.33; }
   .witness blockquote.book { text-align-last: auto; word-spacing: calc(-.006em + var(--space-1503, 0em)); }
 }
 
@@ -296,12 +298,15 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .glyphs { display: grid; grid-template-columns: minmax(0, 1fr) clamp(17rem, 30%, 24rem); gap: clamp(1.25rem, 3vw, 3rem); align-items: start; }
 .grid h3 { margin: 1.75rem 0 .6rem; }
 .grid h3:first-child { margin-top: 0; }
-.cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.1rem, 1fr)); border: solid var(--rule); border-width: 1px 0 0 1px; }
+/* Each cell draws its own top line, laid over the bottom line of the cell above: a line drawn along the top of the
+   whole section would run on past the last cell of a row that is not full (the ten numerals). */
+.cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.1rem, 1fr)); border: solid var(--rule); border-width: 0 0 0 1px; padding-top: 1px; }
 /* The ligatures are wider than a letter, and the tail of Q runs far past its body: their cells are wider, at the same
-   height, so every glyph of the table is at one scale and the mark of origin clears it. */
-.cells.upper, .cells.ligatures { grid-template-columns: repeat(auto-fill, minmax(5.1rem, 1fr)); }
-.cells.upper .g, .cells.ligatures .g { aspect-ratio: 1.25 / 1.12; }
-.g { position: relative; border: solid var(--rule); border-width: 0 1px 1px 0; aspect-ratio: 1 / 1.12; display: grid; place-items: center; transition: background .1s; }
+   height, so every glyph of the table is at one scale and the mark of origin clears it. The small letters have the
+   cells of the capitals. */
+.cells.lower, .cells.upper, .cells.ligatures { grid-template-columns: repeat(auto-fill, minmax(5.1rem, 1fr)); }
+.cells.lower .g, .cells.upper .g, .cells.ligatures .g { aspect-ratio: 1.25 / 1.12; }
+.g { position: relative; border: solid var(--rule); border-width: 1px 1px 1px 0; margin-top: -1px; align-self: stretch; aspect-ratio: 1 / 1.12; display: grid; place-items: center; transition: background .1s; }
 .g svg { width: 100%; height: 100%; display: block; fill: var(--ink); }
 .g:hover { background: var(--leaf); }
 .g[aria-pressed="true"] { background: var(--ink); }
