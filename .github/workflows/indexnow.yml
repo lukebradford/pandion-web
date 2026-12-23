@@ -1,0 +1,16 @@
+# After each push to the published branch, tell the search engines that take part in IndexNow (Bing, Yandex,
+# Naver, Seznam, Yep) that the page has changed. The key is public: it is the name and the content of
+# 524647eaa654bbd3b41aaa5f12021a34.txt.
+name: Tell search engines the page changed
+on:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for GitHub Pages to publish, then ping IndexNow
+        run: |
+          sleep 120
+          curl -s -m 30 -o /dev/null -w "IndexNow answered %{http_code}\n" "https://api.indexnow.org/indexnow?url=https://lukebradford.github.io/pandion-web/&key=524647eaa654bbd3b41aaa5f12021a34&keyLocation=https://lukebradford.github.io/pandion-web/524647eaa654bbd3b41aaa5f12021a34.txt" || true

@@ -14,7 +14,8 @@ dependencies, no requests to other hosts.
 | `download/PandionPetrarca-2.7.zip` | the three files, the license and a short guide |
 | `data/glyphs.json` | every glyph (outline, width, origin) for the character table |
 | `fonts/site/` | EB Garamond, subset, for the page's small print |
-| `sitemap.xml` | the page's address, for search engines (submitted in Google Search Console on 23 December 2026) |
+| `sitemap.xml` | the page's address and the date it last changed, for search engines (submitted in Google Search Console on 23 December 2026; `release.py` sets the date at each release) |
+| `524647eaa654bbd3b41aaa5f12021a34.txt`, `.github/workflows/indexnow.yml` | the IndexNow key, and the step that tells Bing, Yandex, Naver, Seznam and Yep after each push that the page has changed |
 | `googlefae8f42f52db9f99.html` | proves to Google Search Console that the site is ours; Google reads it again from time to time, so it stays |
 
 To look at it locally: `python3 -m http.server` in this folder, then <http://localhost:8000>.
