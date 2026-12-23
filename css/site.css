@@ -348,6 +348,26 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .prose { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3.5vw, 3.5rem); }
 .prose > div { display: grid; gap: .85rem; align-content: start; }
 @media (max-width: 64rem) { .prose { grid-template-columns: 1fr; max-width: 38em; } }
+/* The italics of Griffo as a ruled table, and a second row of prose under it. On a phone the table has no head: each
+   italic stands beside its date, its other cells one under another. */
+.prose.more { margin-top: clamp(2rem, 5vw, 3.5rem); }
+.types { width: 100%; border-collapse: collapse; border-top: 1px solid var(--rule); color: var(--soft); }
+.types th, .types td { text-align: left; font-weight: 400; vertical-align: baseline; padding: .5rem 1.5rem .6rem 0; border-bottom: 1px solid var(--rule); }
+.types thead th { font-variant-caps: all-small-caps; letter-spacing: .09em; font-size: .95rem; color: var(--muted); padding-block: .25rem .35rem; }
+.types tbody th { color: var(--ink); }
+.types td:first-child { color: var(--red); }
+.types th:last-child, .types td:last-child { padding-right: 0; white-space: nowrap; }
+.types .q { font-variant-caps: all-small-caps; letter-spacing: .09em; font-size: .95rem; color: var(--muted); margin-left: .35em; white-space: nowrap; }
+.types .q.ours { color: var(--red); }
+.tsrc { margin-top: .9rem; max-width: 48rem; }
+@media (max-width: 46rem) {
+  .types thead { display: none; }
+  .types tr { display: grid; grid-template-columns: 3.4rem 1fr; padding: .55rem 0 .65rem; border-bottom: 1px solid var(--rule); }
+  .types tbody th, .types td { display: block; grid-column: 2; padding: 0; border: 0; }
+  .types td:first-child { grid-column: 1; grid-row: 1 / span 4; }
+  .types td:last-child::before { content: "20 lines: "; color: var(--muted); }
+  .types .q.ours { display: block; margin-left: 0; }
+}
 
 /* ---------------------------------------------------------------- download */
 .dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 2.5rem clamp(1.5rem, 5vw, 5rem); align-items: start; }

@@ -14,6 +14,7 @@ dependencies, no requests to other hosts.
 | `download/PandionPetrarca-2.7.zip` | the three files, the license and a short guide |
 | `data/glyphs.json` | every glyph (outline, width, origin) for the character table |
 | `fonts/site/` | EB Garamond, subset, for the page's small print |
+| `sitemap.xml` | the page's address, for search engines (submit it in Google Search Console and Bing Webmaster Tools) |
 
 To look at it locally: `python3 -m http.server` in this folder, then <http://localhost:8000>.
 
