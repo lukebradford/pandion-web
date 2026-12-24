@@ -171,25 +171,6 @@
         for (const [g, svg] of made) svg.setAttribute("viewBox", `${inCell(g, view) - view / 2} ${-top} ${view} ${H}`);
       }
 
-      // An origin line names letters ("o with a designed accent", "Designed, based on i and ij ligature", "based on
-      // long s and s"). A small letter or sort named so is in italic, as everywhere on the page: the letter a line
-      // begins with before "with", and each one after "based on".
-      const SORTS = /^(\p{Ll}|ij|ff|ll|ct|st|qu|f[aeiou])$/u;
-      function origin(where, text) {
-        where.textContent = "";
-        const start = /^(\p{Ll})( with .*)$/u.exec(text), after = /^(.*\bbased on )(.*)$/u.exec(text);
-        const letter = (t) => {
-          const i = el("i");
-          i.textContent = t;
-          return i;
-        };
-        if (start) where.append(letter(start[1]), start[2]);
-        else if (after) {
-          where.append(after[1]);
-          for (const word of after[2].split(/(\s+)/)) where.append(SORTS.test(word) ? letter(word) : word);
-        } else where.textContent = text;
-      }
-
       // The glyph large, on the lines of the type, between the edges of its body.
       const detail = $("#detail"), dsvg = $("#d-svg");
       const lines = [["ascender", font.ascender], ["capitals", font.capHeight], ["x-height", font.xHeight], ["baseline", 0], ["descender", font.descender]];
@@ -217,7 +198,7 @@
         name.append(small);
         $("#d-uni").textContent = g.u.length ? g.u.map((u) => "U+" + u.toString(16).toUpperCase().padStart(4, "0")).join(", ") : "none: reached by a feature";
         $("#d-w").textContent = g.w ? `${g.w} units of 1,000` : "0 (a combining mark)";
-        origin($("#d-kind"), g.t);           // its origin in one line, as release.py words it
+        $("#d-kind").textContent = g.t;      // its origin in one line, as release.py words it
         detail.hidden = false;
         if (user) detail.dataset.open = "1";
       }
