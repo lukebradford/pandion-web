@@ -104,8 +104,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   color: var(--muted);
   font-weight: 400;
 }
-/* Feature tags (ss14 and the like) are code. */
-.feat, .tag, .chip i { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-feature-settings: normal; }
+/* Feature tags (ss14 and the like) are code. In a pill the tag is the i that follows the name; an i inside the
+   name is a small letter of the font named in italic (Long s), as in the rest of the page. */
+.feat, .tag, .chip > i { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-feature-settings: normal; }
 .feat { font-size: .82em; white-space: nowrap; }
 .fine { font-size: 1rem; color: var(--muted); line-height: 1.45; }
 
@@ -250,7 +251,7 @@ input[type="range"] { accent-color: var(--red); width: clamp(6rem, 14vw, 11rem);
 .chips { display: flex; flex-wrap: wrap; gap: .45rem; padding: 1rem clamp(1rem, 2.5vw, 2rem) .4rem; border-top: 1px solid var(--rule); }
 .chip { display: inline-flex; align-items: baseline; gap: .5rem; }
 .chip b { font-weight: 400; }
-.chip i { font-style: normal; font-size: .78rem; opacity: .65; }
+.chip > i { font-style: normal; font-size: .78rem; opacity: .65; }
 .css { padding: .5rem clamp(1rem, 2.5vw, 2rem) 1rem; }
 code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .8rem; color: var(--soft); }
 
@@ -261,6 +262,8 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .row .typed { color: var(--muted); }
 .row .why { font-size: 1.05rem; line-height: 1.42; color: var(--soft); }
 .row .why b { font-weight: 400; font-variant-caps: all-small-caps; letter-spacing: .09em; color: var(--ink); }
+/* A small letter named in such a heading stays a small letter, in italic: small capitals would make it a capital. */
+.row .why b i { font-variant-caps: normal; }
 .row .typed::before, .row .set::before { display: block; font-family: var(--roman); font-style: normal; font-variant-caps: all-small-caps; letter-spacing: .09em; font-size: .95rem; color: var(--muted); font-feature-settings: normal; margin-bottom: .1rem; }
 .row:first-child .typed::before { content: "typed"; }
 .row:first-child .set::before { content: "set"; }

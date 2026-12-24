@@ -38,13 +38,20 @@
   }).catch(() => {});
 
   // ------------------------------------------------------------- type tester
+  // The alphabet is as typed, so st and ij in the row of small letters are the ligatures the font sets unasked, and
+  // the qu that ends the third row becomes the qu sort when its pill (ss08) is on.
+  // The Petrarch is four verses of the Triumph of Time as the book has them (leaf et1r, page 381 of the scan); the
+  // Latin is four of the Aeneid (XI 15-18) with a capital at the head of each verse, & for et and æ for ae. Of the
+  // runs of four verses that were tried (the 141 pages of the book that were read; all of Virgil) these are the ones
+  // on which the greatest number of the pills below do something: fourteen of the fifteen. No verse has a hyphen
+  // for the last, the level hyphen.
   const PRESETS = {
     english: "Francesco Griffo of Bologna cut this exquisite, civilized italic for a pocket Petrarch completed on the seventh of July, MDIII. Type here to test it.",
-    petrarch: "Come talhora al caldo tempo sole\nSimplicetta farfalla al lume auezza\nVolar ne gliocchi altrui per sua vaghezza;\nOnd’auen, ch’ella more, altri si dole:",
-    latin: "Qui Graiis dedit Aldus, en Latinis dat nunc grammata scalpta dædalei Francisci manibus Bononiensis.",
-    alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghi\u200cjklmnopqrstuvwxyz\nff ct ll ſt ſſ ſp fa fe fi fo fu ſa ſe ſi ſo ſu & æ œ ĳ ꝑ\n.,:;·!?¡¿‘’“”()-–—…",
+    petrarch: "Qu’i miseri mortali alzan la testa;\nEt nessun sa,quanto si uiua,o moia.\nVeggio la fuga del mio viuer presta,\nAnzi di tutti,& nel fuggir del sole",
+    latin: "Quod superest; hæc sunt spolia & de rege superbo\nPrimitiæ manibusque meis Mezentius hic est.\nNunc iter ad regem nobis murosque Latinos.\nArma parate, animis & spe præsumite bellum,",
+    alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\nff ct ll ſt ſſ ſp fa fe fi fo fu ſa ſe ſi ſo ſu æ œ ĳ ꝑ qu\n&.,:;·!?¡¿‘’“”()-–—…",
   };
-  // Text of the period is shown as the book would set it; the rest as the font types.
+  // Text of the period is shown as the book would set it; the rest as the font types it.
   const PERIOD = ["petrarch", "latin"];
   const stage = $("#stage");
   if (stage) {
@@ -164,6 +171,25 @@
         for (const [g, svg] of made) svg.setAttribute("viewBox", `${inCell(g, view) - view / 2} ${-top} ${view} ${H}`);
       }
 
+      // An origin line names letters ("o with a designed accent", "Designed, based on i and ij ligature", "based on
+      // long s and s"). A small letter or sort named so is in italic, as everywhere on the page: the letter a line
+      // begins with before "with", and each one after "based on".
+      const SORTS = /^(\p{Ll}|ij|ff|ll|ct|st|qu|f[aeiou])$/u;
+      function origin(where, text) {
+        where.textContent = "";
+        const start = /^(\p{Ll})( with .*)$/u.exec(text), after = /^(.*\bbased on )(.*)$/u.exec(text);
+        const letter = (t) => {
+          const i = el("i");
+          i.textContent = t;
+          return i;
+        };
+        if (start) where.append(letter(start[1]), start[2]);
+        else if (after) {
+          where.append(after[1]);
+          for (const word of after[2].split(/(\s+)/)) where.append(SORTS.test(word) ? letter(word) : word);
+        } else where.textContent = text;
+      }
+
       // The glyph large, on the lines of the type, between the edges of its body.
       const detail = $("#detail"), dsvg = $("#d-svg");
       const lines = [["ascender", font.ascender], ["capitals", font.capHeight], ["x-height", font.xHeight], ["baseline", 0], ["descender", font.descender]];
@@ -191,7 +217,7 @@
         name.append(small);
         $("#d-uni").textContent = g.u.length ? g.u.map((u) => "U+" + u.toString(16).toUpperCase().padStart(4, "0")).join(", ") : "none: reached by a feature";
         $("#d-w").textContent = g.w ? `${g.w} units of 1,000` : "0 (a combining mark)";
-        $("#d-kind").textContent = g.t;      // its origin in one line, as release.py words it
+        origin($("#d-kind"), g.t);           // its origin in one line, as release.py words it
         detail.hidden = false;
         if (user) detail.dataset.open = "1";
       }
