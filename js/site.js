@@ -116,7 +116,6 @@
   // ---------------------------------------------------------- character table
   const grid = $("#grid");
   if (!grid) return;
-  const KIND = { fount: "A sort of the 1503 fount", derived: "Made from sorts of the fount", designed: "Designed: the fount has none", adopted: "Adopted unchanged from EB Garamond: the fount has none" };
   const kb = (n) => Math.round(n / 1024) + " KB";
 
   fetch("data/glyphs.json")
@@ -192,8 +191,7 @@
         name.append(small);
         $("#d-uni").textContent = g.u.length ? g.u.map((u) => "U+" + u.toString(16).toUpperCase().padStart(4, "0")).join(", ") : "none: reached by a feature";
         $("#d-w").textContent = g.w ? `${g.w} units of 1,000` : "0 (a combining mark)";
-        $("#d-kind").textContent = KIND[g.k];
-        $("#d-note").textContent = g.t + ".";
+        $("#d-kind").textContent = g.t;      // its origin in one line, as release.py words it
         detail.hidden = false;
         if (user) detail.dataset.open = "1";
       }

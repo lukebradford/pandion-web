@@ -326,7 +326,6 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .detail dl div { display: grid; grid-template-columns: 5.2rem 1fr; }
 .detail dt { font-variant-caps: all-small-caps; letter-spacing: .09em; color: var(--muted); }
 .detail dd { margin: 0; font-feature-settings: "lnum"; }
-.d-note { font-size: 1rem; line-height: 1.42; color: var(--soft); }
 .detail .ml { stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; fill: none; }
 .detail .mb { stroke: var(--red); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .55; stroke-dasharray: 3 4; fill: none; }
 .detail .mt { fill: var(--muted); font-family: var(--roman); font-variant-caps: all-small-caps; letter-spacing: .09em; }
