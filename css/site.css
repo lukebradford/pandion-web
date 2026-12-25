@@ -82,6 +82,8 @@ body {
 }
 .pt.plain { font-feature-settings: "liga" 0, "calt" 0, "clig" 0; }
 .pt.swash { font-feature-settings: "ss09"; }
+/* The qua sort (ss08) for the quartz of the largest line, which is not from the book. */
+.pt.swash.qua { font-feature-settings: "ss09", "ss08"; }
 /* English set in Petrarca is as the font types it: round s, modern spacing. Text from the book is set as in 1503. */
 .pt.book { font-feature-settings: "ss14"; }
 /* The word space of 1503 (ss02, ss14) is a narrower glyph, 116 units for 160. Safari paints the wide one all the same:
