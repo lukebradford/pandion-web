@@ -39,7 +39,7 @@
 
   // ------------------------------------------------------------- type tester
   // The alphabet is as typed, so st and ij in the row of small letters are the ligatures the font sets unasked, and
-  // the qu that ends the third row becomes the qu sort when its pill (ss08) is on.
+  // the qu and the qua that end the third row become the qu and qua sorts when their pill (ss08) is on.
   // The Petrarch is four verses of the Triumph of Time as the book has them (leaf et1r, page 381 of the scan); the
   // Latin is four of the Aeneid (XI 15-18) with a capital at the head of each verse, & for et and æ for ae. Of the
   // runs of four verses that were tried (the 141 pages of the book that were read; all of Virgil) these are the ones
@@ -49,7 +49,7 @@
     english: "Francesco Griffo of Bologna cut this exquisite, civilized italic for a pocket Petrarch completed on the seventh of July, MDIII. Type here to test it.",
     petrarch: "Qu’i miseri mortali alzan la testa;\nEt nessun sa,quanto si uiua,o moia.\nVeggio la fuga del mio viuer presta,\nAnzi di tutti,& nel fuggir del sole",
     latin: "Quod superest; hæc sunt spolia & de rege superbo\nPrimitiæ manibusque meis Mezentius hic est.\nNunc iter ad regem nobis murosque Latinos.\nArma parate, animis & spe præsumite bellum,",
-    alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\nff ct ll ſt ſſ ſp fa fe fi fo fu ſa ſe ſi ſo ſu æ œ ĳ ꝑ qu\n&.,:;·!?¡¿‘’“”()-–—…",
+    alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\nff ct ll ſt ſſ ſp fa fe fi fo fu ſa ſe ſi ſo ſu æ œ ĳ ꝑ qu qua\n&.,:;·!?¡¿‘’“”()-–—…",
   };
   // Text of the period is shown as the book would set it; the rest as the font types it.
   const PERIOD = ["petrarch", "latin"];
