@@ -182,7 +182,9 @@ main > section { padding-block: clamp(3.5rem, 9vw, 7.5rem) 0; }
 .verse .vh span { margin-left: 1.72em; }
 .verse .l { display: block; padding-left: .48em; white-space: nowrap; }
 .verse .l.f { padding-left: 0; }
-.verse .l.qu, .book .qu { font-feature-settings: "ss14", "ss08"; }
+/* The qu sort (ss08). Its span ends after the u: with the a inside it the set gives the qua sort (Q, u and a in
+   one piece), and the book has the qu sort and an a in this verse. */
+.verse .qu, .book .qu { font-feature-settings: "ss14", "ss08"; }
 /* Words where the book has the second d (ss03), the second p (ss04), the second ampersand (ss11)
    or the round s tied to t (ss07). The space after such a word is inside its span, at the end: a space by itself
    between two spans is as wide as the font's own space in Firefox, not as the book's. */

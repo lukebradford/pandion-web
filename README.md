@@ -10,8 +10,8 @@ dependencies, no requests to other hosts.
 
 | | |
 |---|---|
-| `fonts/PandionPetrarca-Italic.{otf,ttf,woff2}` | the font, version 2.930 |
-| `download/PandionPetrarca-2.93.zip` | the three files, the license and a short guide |
+| `fonts/PandionPetrarca-Italic.{otf,ttf,woff2}` | the font, version 2.940 |
+| `download/PandionPetrarca-2.94.zip` | the three files, the license and a short guide |
 | `data/glyphs.json` | every glyph (outline, width, origin) for the character table |
 | `fonts/site/` | EB Garamond, subset, for the page's small print |
 | `sitemap.xml` | the page's address and the date it last changed, for search engines (submitted in Google Search Console and Bing Webmaster Tools on 23 December 2026; `release.py` sets the date at each release) |
