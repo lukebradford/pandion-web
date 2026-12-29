@@ -5,6 +5,10 @@ Francesco Griffo for Gershom Soncino and first used in the Petrarch printed at F
 
 <https://lukebradford.github.io/pandion-web/>
 
+[![The word Petrarca set large in the typeface, over the line: Griffo’s italic of MDIII, drawn again from the page.](og.png)](https://lukebradford.github.io/pandion-web/)
+
+To download the font: <https://lukebradford.github.io/pandion-web/#download>.
+
 A static site: `index.html`, `css/`, `js/`, and the files it serves. No build step, no
 dependencies, no requests to other hosts.
 
