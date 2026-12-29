@@ -19,6 +19,7 @@ dependencies, no requests to other hosts.
 | `data/glyphs.json` | every glyph (outline, width, origin) for the character table |
 | `fonts/site/` | EB Garamond, subset, for the page's small print |
 | `og.png` | the card a link to the page is shown with, set in the font; `release.py` draws it again at each release |
+| `og-square.png` | the same card in the middle of a square of its paper, which the page names as its picture (`og:image`, structured data): a search engine cuts the picture to a square thumbnail, and of `og.png` alone it kept the middle of the word; `release.py` draws it with the card |
 | `sitemap.xml` | the page's address and the date it last changed, for search engines (submitted in Google Search Console and Bing Webmaster Tools on 23 December 2026; `release.py` sets the date at each release) |
 | `524647eaa654bbd3b41aaa5f12021a34.txt`, `.github/workflows/indexnow.yml` | the IndexNow key, and the step that tells Bing, Yandex, Naver, Seznam and Yep after each push that the page has changed |
 | `googlefae8f42f52db9f99.html` | proves to Google Search Console that the site is ours; Google reads it again from time to time, so it stays (Bing Webmaster Tools reads the `msvalidate.01` tag in the head of `index.html` the same way) |
