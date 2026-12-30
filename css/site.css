@@ -289,10 +289,15 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fo
 .pair { font-size: 2.15rem; line-height: 1.15; display: grid; }
 .pair span:first-child { color: var(--muted); }
 .cap { font-size: 1rem; line-height: 1.4; color: var(--soft); }
-/* The sample line stands on one line beside its caption: its column is as wide as the line itself. */
-.abbr { margin-top: clamp(2rem, 5vw, 3.5rem); display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 1rem clamp(1.5rem, 4vw, 4rem); align-items: center; }
+/* The sample line stands on one line beside its caption: its column is never narrower than the line itself. */
+.abbr { margin-top: clamp(2rem, 5vw, 3.5rem); display: grid; grid-template-columns: minmax(max-content, 1.4fr) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 4vw, 4rem); align-items: center; }
 .abbr > .pt { font-size: clamp(1.8rem, 4.2vw, 3.4rem); line-height: 1.15; color: var(--red); }
-@media (max-width: 60rem) { .abbr { grid-template-columns: 1fr; } }
+/* In one column the line is no larger than fits across the page: it is 12.9 em long (measure it again when its
+   words change), so on a phone it is a little smaller instead of breaking in two. */
+@media (max-width: 60rem) {
+  .abbr { grid-template-columns: 1fr; }
+  .abbr > .pt { font-size: min(clamp(1.8rem, 4.2vw, 3.4rem), calc((100vw - 2 * var(--pad)) / 13.1)); }
+}
 
 /* -------------------------------------------------------------- characters */
 .legend { margin-bottom: 1.5rem; }
