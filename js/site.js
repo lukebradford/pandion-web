@@ -46,7 +46,7 @@
   // on which the greatest number of the pills below do something: fourteen of the fifteen. No verse has a hyphen
   // for the last, the level hyphen.
   const PRESETS = {
-    english: "Francesco Griffo of Bologna cut this exquisite, civilized italic for a pocket Petrarch completed on the seventh of July, MDIII. Type here to test it.",
+    english: "Francesco Griffo of Bologna cut this exquisite, civilized italic for a pocket Petrarch completed on the seventh of July, 1503. Type here to test it.",
     petrarch: "Qu’i miseri mortali alzan la testa;\nEt nessun sa,quanto si uiua,o moia.\nVeggio la fuga del mio viuer presta,\nAnzi di tutti,& nel fuggir del sole",
     latin: "Quod superest; hæc sunt spolia & de rege superbo\nPrimitiæ manibusque meis Mezentius hic est.\nNunc iter ad regem nobis murosque Latinos.\nArma parate, animis & spe præsumite bellum,",
     alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZ\nabcdefghijklmnopqrstuvwxyz\nff ct ll ſt ſſ ſp fa fe fi fo fu ſa ſe ſi ſo ſu æ œ ĳ ꝑ qu qua\n&.,:;·!?¡¿‘’“”()-–—…",
