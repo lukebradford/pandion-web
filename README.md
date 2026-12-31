@@ -14,8 +14,8 @@ dependencies, no requests to other hosts.
 
 | | |
 |---|---|
-| `fonts/PandionPetrarca-Italic.{otf,ttf,woff2}` | the font, version 3.020 |
-| `download/PandionPetrarca-3.02.zip` | the three files, the license and a short guide |
+| `fonts/PandionPetrarca-Italic.{otf,ttf,woff2}` | the font, version 3.030 |
+| `download/PandionPetrarca-3.03.zip` | the three files, the license and a short guide |
 | `data/glyphs.json` | every glyph (outline, width, origin) for the character table |
 | `fonts/site/` | EB Garamond, subset, for the page's small print |
 | `og.png` | the card a link to the page is shown with, set in the font; `release.py` draws it again at each release |
