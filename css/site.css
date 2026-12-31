@@ -126,9 +126,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .mast nav a:hover { color: var(--red); }
 .mast nav a.go { color: var(--red); }
-/* Just above the width where the links go, six of them and the wordmark need the whole bar: they stand closer
-   there, or one of them breaks in two ("Try it / out" at 740 px). */
-@media (max-width: 48rem) { .mast nav { gap: .8rem; } }
 @media (max-width: 46rem) { .mast nav a:not(.go) { display: none; } }
 
 /* -------------------------------------------------------------------- hero */
